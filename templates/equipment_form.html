@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Equipment · GearTrack{% endblock %}{% block content %}
+<section class="formbox"><a class="back" href="{{url_for('dashboard')}}">← Inventory</a><h1>{{'Edit equipment' if item else 'Add equipment'}}</h1><p>Enter the inventory details below.</p>
+<form method="post" class="panel"><input type="hidden" name="_csrf_token" value="{{csrf_token()}}">
+<label>Asset tag</label><input name="asset_tag" required maxlength="40" value="{{item.asset_tag if item else ''}}" placeholder="e.g. LAP-001">
+<label>Equipment name</label><input name="name" required maxlength="100" value="{{item.name if item else ''}}" placeholder="e.g. Laptop">
+<label>Category</label><input name="category" required maxlength="60" value="{{item.category if item else ''}}" placeholder="e.g. Computer">
+<label>Condition</label><select name="condition">{% for c in ['Excellent','Good','Fair','Needs repair'] %}<option {% if item and item.condition==c %}selected{% elif not item and c=='Good' %}selected{% endif %}>{{c}}</option>{% endfor %}</select>
+<label>Notes (optional)</label><textarea name="notes" rows="3">{{item.notes if item else ''}}</textarea><button class="btn primary wide">{{'Save changes' if item else 'Add to inventory'}}</button></form></section>{% endblock %}

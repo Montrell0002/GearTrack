@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Checkout · GearTrack{% endblock %}{% block content %}
+<section class="formbox"><a class="back" href="{{url_for('dashboard')}}">← Inventory</a><h1>Check out {{item.name}}</h1><p>Asset {{item.asset_tag}} · {{item.category}}</p>
+<form method="post" class="panel"><input type="hidden" name="_csrf_token" value="{{csrf_token()}}">
+<label>Borrower name</label><input name="borrower_name" required maxlength="100">
+<label>Borrower email</label><input type="email" name="borrower_email" required maxlength="150">
+<label>Checkout date</label><input type="date" name="checkout_date" value="{{today}}" required>
+<label>Due date</label><input type="date" name="due_date" value="{{today}}" required>
+<button class="btn primary wide">Confirm checkout</button></form></section>{% endblock %}

@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}GearTrack{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header class="nav"><a class="logo" href="{{ url_for('dashboard') }}">GEAR<span>TRACK</span></a>
+<nav><a href="{{ url_for('dashboard') }}">Inventory</a><a href="{{ url_for('history') }}">Checkout history</a><a href="{{ url_for('export_csv') }}">Export CSV</a></nav></header>
+<main class="wrap">{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>GearTrack · Campus Equipment Management</footer></body></html>
