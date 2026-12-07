@@ -8,7 +8,10 @@ from pathlib import Path
 
 from flask import Flask, abort, flash, jsonify, make_response, redirect, render_template, request, session, url_for
 
-DEFAULT_DB = Path(__file__).resolve().parent / "geartrack.db"
+DATABASE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "geartrack.db"
+)
 
 def create_app(test_config=None):
     app = Flask(__name__)
