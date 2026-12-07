@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: geartrack-campus-inventory
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/geartrack.db
+    disk:
+      name: geartrack-data
+      mountPath: /var/data
+      sizeGB: 1
